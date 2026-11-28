@@ -11,7 +11,7 @@ export default function Footer() {
       className="
         relative
         z-10
-        bg-[#fafaf8]
+        bg-white
         px-[5vw]
         pb-8
         pt-10

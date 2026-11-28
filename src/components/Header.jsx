@@ -202,7 +202,7 @@ export default function Header() {
                 rounded-[2px]
                 border
                 border-neutral-200
-                bg-[#fafaf8]
+                bg-white
                 px-[5vw]
                 py-7
                 shadow-[0_18px_50px_rgba(0,0,0,0.08)]
@@ -220,7 +220,7 @@ export default function Header() {
                   h-full
                   border
                   border-neutral-200
-                  bg-[#f1f1ee]
+                  bg-white
                 "
               />
 

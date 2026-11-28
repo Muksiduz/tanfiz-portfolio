@@ -8,7 +8,7 @@ import ScrollToTop from "../components/ScrollToTop";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#fafaf8]">
+    <div className="min-h-screen bg-white">
       <Header />
 
       <main>

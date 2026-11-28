@@ -66,7 +66,7 @@ export default function ProjectSection() {
         z-10
         mt-4
         overflow-hidden
-        bg-[#fafaf8]
+        bg-white
         px-[10px]
         py-0
         md:mt-[60px]

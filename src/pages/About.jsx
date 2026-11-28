@@ -9,7 +9,7 @@ import profileImage from "../assets/tanfiz.png";
 
 export default function About() {
   return (
-    <div className="min-h-screen bg-[#fafaf8] font-custom">
+    <div className="min-h-screen bg-white font-custom">
       <Header />
 
       <main className="px-[6vw] pb-32 pt-[130px] md:px-[8vw] lg:px-[10vw]">

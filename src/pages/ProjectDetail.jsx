@@ -41,7 +41,7 @@ export default function ProjectDetail() {
 
   if (loadingDetail && !project) {
     return (
-      <main className="min-h-screen bg-[#fafaf8] px-[5vw] pb-28 pt-10 md:px-[10vw]">
+      <main className="min-h-screen bg-white px-[5vw] pb-28 pt-10 md:px-[10vw]">
         <div className="mx-auto max-w-4xl">
           <div className="h-4 w-32 animate-pulse bg-neutral-200" />
           <div className="mx-auto mt-14 h-10 w-2/3 animate-pulse bg-neutral-200" />
@@ -65,7 +65,7 @@ export default function ProjectDetail() {
 
   if (!project) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#fafaf8] px-6">
+      <main className="flex min-h-screen items-center justify-center bg-white px-6">
         <div className="text-center">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-neutral-500">
             {errorDetail || "Project not found"}
@@ -98,7 +98,7 @@ export default function ProjectDetail() {
   ].filter(Boolean);
 
   return (
-    <main className="min-h-screen bg-[#fafaf8] text-[#242424]">
+    <main className="min-h-screen bg-white text-[#242424]">
       {/* =====================================================
           TOP BAR + CENTERED TITLE
       ===================================================== */}

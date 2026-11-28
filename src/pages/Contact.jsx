@@ -38,7 +38,7 @@ export default function Contact() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fafaf8]">
+    <div className="min-h-screen bg-white">
       <Header />
 
       <main className="px-[6vw] pb-24 pt-[145px] md:px-[8vw] lg:px-[12vw]">
