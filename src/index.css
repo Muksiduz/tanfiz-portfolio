@@ -1,9 +1,71 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap");
+@font-face {
+  font-family: "MyCustomFont";
+  src: url("./assets/fonts/regular.otf") format("opentype");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
 
 @font-face {
   font-family: "MyCustomFont";
-  src: url("./assets/fonts/fonts.otf") format("opentype");
+  src: url("./assets/fonts/regular.otf") format("opentype");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MyCustomFont";
+  src: url("./assets/fonts/regular.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MyCustomFont";
+  src: url("./assets/fonts/regular.otf") format("opentype");
   font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MyCustomFont";
+  src: url("./assets/fonts/regular.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MyCustomFont";
+  src: url("./assets/fonts/bold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MyCustomFont";
+  src: url("./assets/fonts/bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MyCustomFont";
+  src: url("./assets/fonts/bold.otf") format("opentype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MyCustomFont";
+  src: url("./assets/fonts/bold.otf") format("opentype");
+  font-weight: 900;
   font-style: normal;
   font-display: swap;
 }
@@ -11,10 +73,12 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Space Grotesk", sans-serif;
-  --font-inter: "Inter", sans-serif;
-  --font-mono: "DM Mono", monospace;
-  --font-custom: "MyCustomFont";
+  --font-sans: "MyCustomFont", sans-serif;
+  --font-serif: "MyCustomFont", sans-serif;
+  --font-mono: "MyCustomFont", monospace;
+  --font-display: "MyCustomFont", sans-serif;
+  --font-inter: "MyCustomFont", sans-serif;
+  --font-custom: "MyCustomFont", sans-serif;
 }
 
 /* =========================================
@@ -26,6 +90,8 @@ body {
   cursor:
     url("/cursortan.png") 2 4,
     auto;
+  font-family: "MyCustomFont", sans-serif;
+  font-synthesis: none;
 }
 
 html {
@@ -70,7 +136,7 @@ body {
   background: #f5f3ed;
   color: #202020;
 
-  font-family: "Inter", sans-serif;
+  font-family: "MyCustomFont", sans-serif;
 }
 
 * {

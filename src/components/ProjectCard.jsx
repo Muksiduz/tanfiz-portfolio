@@ -1,19 +1,15 @@
+import { useRef } from "react";
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 import { projectReveal, projectImage } from "../animations/projectAnimations";
+import { useProjectParallax } from "../animations/parallexAnimations";
 
 export default function ProjectCard({ project, index }) {
-  const aspectClasses = {
-    portrait: "aspect-[4/5]",
-    portraitLong: "aspect-[1417/1772]",
-    poster: "aspect-[1417/2004]",
-    square: "aspect-square",
+  const cardRef = useRef(null);
+  const imageY = useProjectParallax(cardRef, 22);
 
-    smallPortrait: "aspect-[4/5]",
-    smallPortraitLong: "aspect-[1417/1772]",
-    smallPoster: "aspect-[1417/2004]",
-    smallSquare: "aspect-square",
-  };
+  const coverUrl =
+    project.thumbnailImage?.url || project.media?.[0]?.url || "";
 
   const handleProjectClick = () => {
     sessionStorage.setItem("projectsScrollPosition", String(window.scrollY));
@@ -21,6 +17,7 @@ export default function ProjectCard({ project, index }) {
 
   return (
     <motion.article
+      ref={cardRef}
       variants={projectReveal}
       initial="hidden"
       whileInView="visible"
@@ -36,7 +33,7 @@ export default function ProjectCard({ project, index }) {
         bg-neutral-200
       ">
       <Link
-        to={`/project/${project.id}`}
+        to={`/project/${project.slug}`}
         onClick={handleProjectClick}
         className="block"
         aria-label={`View ${project.title} project`}>
@@ -46,27 +43,37 @@ export default function ProjectCard({ project, index }) {
             aspect-[16/11]
             overflow-hidden
           ">
-          {/* IMAGE */}
-          <motion.img
-            src={project.image}
-            alt={project.title}
-            variants={projectImage}
-            initial="rest"
-            whileHover="hover"
-            loading={index < 4 ? "eager" : "lazy"}
-            decoding="async"
-            className="
-              absolute
-              inset-0
-              h-full
-              w-full
-              object-cover
-              transition-transform
-              duration-700
-              ease-out
-              group-hover:scale-[1.04]
-            "
-          />
+          {/* IMAGE WITH SCROLL PARALLAX */}
+          {coverUrl ? (
+            <motion.div
+              style={{ y: imageY }}
+              className="absolute inset-0 scale-[1.18] will-change-transform">
+              <motion.img
+                src={coverUrl}
+                alt={project.title}
+                variants={projectImage}
+                initial="rest"
+                whileHover="hover"
+                loading={index < 4 ? "eager" : "lazy"}
+                decoding="async"
+                className="
+                  h-full
+                  w-full
+                  object-cover
+                  transition-transform
+                  duration-700
+                  ease-out
+                  group-hover:scale-[1.04]
+                "
+              />
+            </motion.div>
+          ) : (
+            <div className="flex h-full w-full items-center justify-center bg-neutral-200 px-6 text-center">
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-neutral-500">
+                {project.title}
+              </span>
+            </div>
+          )}
 
           {/* OVERLAY */}
           <div
@@ -102,17 +109,19 @@ export default function ProjectCard({ project, index }) {
               group-hover:translate-y-0
               group-hover:opacity-100
             ">
-            <p
-              className="
-                mb-1.5
-                font-mono
-                text-[8px]
-                uppercase
-                tracking-[0.25em]
-                text-white/70
-              ">
-              {project.category}
-            </p>
+            {(project.projectType || project.year) && (
+              <p
+                className="
+                  mb-1.5
+                  font-mono
+                  text-[9px]
+                  uppercase
+                  tracking-[0.22em]
+                  text-white/75
+                ">
+                {[project.projectType, project.year].filter(Boolean).join(" — ")}
+              </p>
+            )}
 
             <h3
               className="
@@ -132,7 +141,7 @@ export default function ProjectCard({ project, index }) {
               right-4
               top-4
               font-mono
-              text-[8px]
+              text-[9px]
               tracking-[0.15em]
               text-white/80
               opacity-0

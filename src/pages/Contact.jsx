@@ -1,5 +1,6 @@
-// src/pages/Contact.jsx
 
+import { useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
 import { motion } from "motion/react";
 
 import Header from "../components/Header";
@@ -7,31 +8,51 @@ import Footer from "../components/Footer";
 import ScrollToTop from "../components/ScrollToTop";
 
 export default function Contact() {
+  const formRef = useRef(null);
+
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    setSending(true);
+    setStatus("");
+
+    try {
+      await emailjs.sendForm(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        formRef.current,
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+      );
+
+      setStatus("Message sent successfully! I'll get back to you soon.");
+      formRef.current.reset();
+    } catch (error) {
+      console.error("EmailJS Error:", error);
+      setStatus("Something went wrong. Please try again.");
+    } finally {
+      setSending(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#fafaf8]">
       <Header />
 
       <main className="px-[6vw] pb-24 pt-[145px] md:px-[8vw] lg:px-[12vw]">
-        {/* =====================================
-            CONTACT HERO
-        ====================================== */}
+        {/* CONTACT HERO */}
 
         <section>
-          {/* Heading */}
-
           <motion.div
-            initial={{
-              opacity: 0,
-              y: 35,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
+            initial={{ opacity: 0, y: 35 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{
               duration: 0.8,
               ease: [0.22, 1, 0.36, 1],
-            }}>
+            }}
+          >
             <h1
               className="
                 text-[clamp(3rem,5vw,5rem)]
@@ -39,7 +60,8 @@ export default function Contact() {
                 leading-none
                 tracking-[-0.05em]
                 text-[#0798d2]
-              ">
+              "
+            >
               Let's chat!?
             </h1>
 
@@ -52,14 +74,13 @@ export default function Contact() {
                 leading-relaxed
                 text-[#858585]
                 md:text-[20px]
-              ">
+              "
+            >
               Shoot me a message if you feel like it. Cheers!
             </p>
           </motion.div>
 
-          {/* =================================
-              FORM + IMAGE
-          ================================== */}
+          {/* FORM + IMAGE */}
 
           <div
             className="
@@ -69,25 +90,22 @@ export default function Contact() {
               gap-14
               lg:grid-cols-[1fr_1fr]
               lg:gap-20
-            ">
+            "
+          >
             {/* FORM */}
 
             <motion.form
-              initial={{
-                opacity: 0,
-                x: -30,
-              }}
-              animate={{
-                opacity: 1,
-                x: 0,
-              }}
+              ref={formRef}
+              onSubmit={handleSubmit}
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{
                 duration: 0.8,
                 delay: 0.1,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              onSubmit={(e) => e.preventDefault()}
-              className="max-w-[500px]">
+              className="max-w-[500px]"
+            >
               {/* NAME */}
 
               <div className="mb-7">
@@ -99,7 +117,8 @@ export default function Contact() {
                     text-[13px]
                     font-semibold
                     text-[#0798d2]
-                  ">
+                  "
+                >
                   Name *
                 </label>
 
@@ -138,7 +157,8 @@ export default function Contact() {
                     text-[13px]
                     font-semibold
                     text-[#0798d2]
-                  ">
+                  "
+                >
                   Email Address *
                 </label>
 
@@ -177,7 +197,8 @@ export default function Contact() {
                     text-[13px]
                     font-semibold
                     text-[#0798d2]
-                  ">
+                  "
+                >
                   Message *
                 </label>
 
@@ -206,10 +227,24 @@ export default function Contact() {
                 />
               </div>
 
+              {/* STATUS MESSAGE */}
+
+              {status && (
+                <p
+                  className={`mb-5 text-sm ${status.includes("successfully")
+                      ? "text-green-600"
+                      : "text-red-500"
+                    }`}
+                >
+                  {status}
+                </p>
+              )}
+
               {/* SUBMIT */}
 
               <button
                 type="submit"
+                disabled={sending}
                 className="
                   h-10
                   min-w-[116px]
@@ -225,24 +260,19 @@ export default function Contact() {
                   hover:border-[#0798d2]
                   hover:bg-[#0798d2]
                   hover:text-white
-                ">
-                Submit
+                  disabled:cursor-not-allowed
+                  disabled:opacity-50
+                "
+              >
+                {sending ? "Sending..." : "Submit"}
               </button>
             </motion.form>
 
-            {/* =================================
-                RIGHT IMAGE
-            ================================== */}
+            {/* RIGHT IMAGE */}
 
             <motion.div
-              initial={{
-                opacity: 0,
-                x: 30,
-              }}
-              animate={{
-                opacity: 1,
-                x: 0,
-              }}
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{
                 duration: 1,
                 delay: 0.15,
@@ -255,9 +285,8 @@ export default function Contact() {
                 items-center
                 justify-center
                 lg:min-h-[470px]
-              ">
-              {/* Replace this image with your own creative artwork */}
-
+              "
+            >
               <img
                 src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1000&q=85"
                 alt="Creative artwork"

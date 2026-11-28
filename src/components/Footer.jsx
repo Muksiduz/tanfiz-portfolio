@@ -9,11 +9,15 @@ export default function Footer() {
     <footer
       id="contact"
       className="
+        relative
+        z-10
         bg-[#fafaf8]
         px-[5vw]
-        pb-10
-        pt-20
+        pb-8
+        pt-10
         md:px-[12vw]
+        md:pb-10
+        md:pt-20
         lg:px-[18.5vw]
       ">
       <motion.div

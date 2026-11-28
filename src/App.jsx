@@ -21,7 +21,7 @@ export default function App() {
         <Route path="/contact" element={<Contact />} />
 
         {/* Individual Project */}
-        <Route path="/project/:id" element={<ProjectDetail />} />
+        <Route path="/project/:slug" element={<ProjectDetail />} />
 
         {/* 404 */}
         <Route
