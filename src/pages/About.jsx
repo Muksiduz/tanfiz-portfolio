@@ -9,7 +9,7 @@ import profileImage from "../assets/tanfiz.png";
 
 export default function About() {
   return (
-    <div className="min-h-screen bg-[#fafaf8]">
+    <div className="min-h-screen bg-[#fafaf8] font-custom">
       <Header />
 
       <main className="px-[6vw] pb-32 pt-[130px] md:px-[8vw] lg:px-[10vw]">
@@ -39,13 +39,14 @@ export default function About() {
             <h1
               className="
                 max-w-3xl
+                font-custom
                 text-[clamp(2.5rem,4.5vw,5rem)]
-                font-semibold
+                font-bold
                 leading-[0.98]
                 tracking-[-0.045em]
                 text-[#0798d2]
               ">
-              Hi, I'am Sayed Tanfiz.
+              Hi, I'm Sayed Tanfiz.
             </h1>
 
             {/* INTRO */}
@@ -55,27 +56,28 @@ export default function About() {
                 mt-8
                 max-w-2xl
                 space-y-5
-                text-[14px]
+                font-custom
+                text-[15px]
+                font-normal
                 leading-[1.65]
                 text-[#8b9298]
-                md:text-[15px]
+                md:text-[16px]
               ">
               <p>
-                I am creative studio focused on motion design, visual
-                storytelling, digital experiences and experimental design.
+                I'm a motion graphics and graphic designer focused on movement,
+                visual storytelling, and distinctive brand aesthetics.
               </p>
 
               <p>
-                We work across different styles and mediums, combining
-                animation, typography, photography, graphic design and
-                technology to create visual identities and experiences that feel
-                distinctive.
+                Working across animation, kinetic typography, poster design, and
+                visual identity, I bring static ideas to life through frame-by-frame
+                rhythm, bold composition, and clean graphic craft.
               </p>
 
               <p>
-                From small visual experiments to complete digital experiences,
-                our approach is always built around strong ideas, thoughtful
-                design and meaningful movement.
+                From short-form motion pieces and title sequences to social
+                campaigns and print-inspired layouts, my work is rooted in
+                strong concepts and purposeful movement.
               </p>
             </div>
 
@@ -90,29 +92,32 @@ export default function About() {
               "
             />
 
-            {/* SECOND PARAGRAPH */}
+            {/* CLOSING STATEMENT */}
 
             <p
               className="
                 max-w-2xl
-                text-[14px]
+                font-custom
+                text-[15px]
+                font-normal
                 leading-[1.65]
                 text-[#8b9298]
-                md:text-[15px]
+                md:text-[16px]
               ">
-              We believe good design doesn't need to shout. It should
-              communicate clearly, create emotion and leave something memorable
-              behind.
+              I believe good design doesn't need to shout. With the right pacing,
+              sharp typography, and intentional motion, it communicates clearly
+              and leaves something memorable behind.
             </p>
 
             {/* EMAIL */}
 
             <a
-              href="mailto:hello@yourstudio.com"
+              href="mailto:sayedtanfiz47@gmail.com"
               className="
                 mt-8
                 inline-block
-                text-[22px]
+                font-custom
+                text-[20px]
                 font-semibold
                 tracking-[-0.02em]
                 text-[#0798d2]
@@ -121,7 +126,7 @@ export default function About() {
                 hover:opacity-50
                 md:text-[26px]
               ">
-              hello@yourstudio.com
+              sayedtanfiz47@gmail.com
             </a>
           </motion.div>
 
@@ -145,12 +150,11 @@ export default function About() {
             <div className="aspect-square w-full overflow-hidden bg-neutral-200">
               <img
                 src={profileImage}
-                alt="Creative director portrait"
+                alt="Sayed Tanfiz portrait"
                 className="
                   h-full
                   w-full
                   object-cover
-                  
                   transition-transform
                   duration-700
                   hover:scale-[1.02]
@@ -164,19 +168,21 @@ export default function About() {
             <div className="mt-4 flex items-center justify-between">
               <span
                 className="
-                  font-mono
-                  text-[8px]
+                  font-custom
+                  text-[10px]
+                  font-normal
                   uppercase
                   tracking-[0.2em]
                   text-[#8b9298]
                 ">
-                LM Studio
+                Motion &amp; Graphic Design
               </span>
 
               <span
                 className="
-                  font-mono
-                  text-[8px]
+                  font-custom
+                  text-[10px]
+                  font-normal
                   tracking-[0.2em]
                   text-[#8b9298]
                 ">

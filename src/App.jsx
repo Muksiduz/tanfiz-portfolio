@@ -8,10 +8,12 @@ import Contact from "./pages/Contact";
 import ProjectDetail from "./pages/ProjectDetail";
 
 import CursorPencil from "./components/CursorPencil";
+import CustomCursor from "./components/CustomCursor";
 
 export default function App() {
   return (
     <BrowserRouter>
+      <CustomCursor />
       <CursorPencil />
       <Routes>
         <Route path="/" element={<Home />} />

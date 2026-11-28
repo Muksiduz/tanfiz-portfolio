@@ -69,7 +69,7 @@ export default function Header() {
                 text-[18px]
                 font-medium
                 leading-none
-                text-[#7a0909]
+                text-black
                 transition-opacity
                 duration-300
                 hover:opacity-60
@@ -110,7 +110,7 @@ export default function Header() {
         ================================================= */}
 
         <div className="ml-auto flex items-center gap-5 md:ml-0">
-          <div className="hidden items-center gap-5 sm:flex">
+          <div className="hidden items-center  gap-5 sm:flex">
             {socialLinks.map((social) => (
               <a
                 key={social.name}

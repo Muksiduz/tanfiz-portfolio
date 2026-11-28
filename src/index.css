@@ -87,31 +87,12 @@
 
 html,
 body {
-  cursor:
-    url("/cursortan.png") 1 2,
-    auto;
   font-family: "MyCustomFont", sans-serif;
   font-synthesis: none;
 }
 
 html {
   scroll-behavior: smooth;
-}
-
-/* =========================================
-   CLICK CURSOR
-========================================= */
-
-a,
-button,
-input,
-select,
-option,
-[role="button"],
-[role="link"] {
-  cursor:
-    url("/cursortan2.png") 1 2,
-    pointer;
 }
 
 /* =========================================
