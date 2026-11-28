@@ -17,8 +17,6 @@ export default function ProjectCard({ project, index }) {
 
   const handleProjectClick = () => {
     sessionStorage.setItem("projectsScrollPosition", String(window.scrollY));
-
-    sessionStorage.setItem("projectsCategory", project.category);
   };
 
   return (
@@ -32,10 +30,9 @@ export default function ProjectCard({ project, index }) {
       }}
       className="
         group
-        mb-3
-        break-inside-avoid
+        relative
         overflow-hidden
-        rounded-[16px]
+        rounded-none
         bg-neutral-200
       ">
       <Link
@@ -44,11 +41,11 @@ export default function ProjectCard({ project, index }) {
         className="block"
         aria-label={`View ${project.title} project`}>
         <div
-          className={`
+          className="
             relative
+            aspect-[16/11]
             overflow-hidden
-            ${aspectClasses[project.layout] || "aspect-square"}
-          `}>
+          ">
           {/* IMAGE */}
           <motion.img
             src={project.image}

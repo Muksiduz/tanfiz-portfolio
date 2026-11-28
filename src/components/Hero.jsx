@@ -6,7 +6,7 @@ import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import heroVideo from "../assets/heroVideo.mp4";
 import heroVideoMobile from "../assets/heroVideo.mp4";
 
-import heroBackground from "../assets/projects/back.jpeg";
+import heroBackground from "../assets/projects/back3.png";
 
 // ============================================================
 // INTERACTIVE LETTER
@@ -373,10 +373,10 @@ export default function Hero() {
               
               uppercase
               text-[#de2832]
+              text-white
 
-              ${
-                isMobile
-                  ? `
+              ${isMobile
+                ? `
                     left-1/2
 -translate-x-1/2
                     top-[13vh]
@@ -384,15 +384,15 @@ export default function Hero() {
                     leading-[0.98]
                     tracking-[-0.001em]
                   `
-                  : isTablet
-                    ? `
+                : isTablet
+                  ? `
                       left-[-2vw]
                       top-[11vh]
                       text-[20vw]
                       leading-[0.72]
                       tracking-[-0.07em]
                     `
-                    : `
+                  : `
                       left-[2vw]
                       top-[10vh]
                       text-[24vw]
@@ -435,10 +435,10 @@ export default function Hero() {
              
               uppercase
               text-[#de2832]
+              text-white
 
-              ${
-                isMobile
-                  ? `
+              ${isMobile
+                ? `
                    bottom-[18vh]
 left-1/2
 -translate-x-1/2
@@ -446,15 +446,15 @@ text-[32vw]
 leading-[0.98]
 tracking-[-0.001em]
                   `
-                  : isTablet
-                    ? `
+                : isTablet
+                  ? `
                       bottom-[2vh]
                       right-[-2vw]
                       text-[19vw]
                       leading-[0.7]
                       tracking-[-0.07em]
                     `
-                    : `
+                  : `
                       bottom-[1vh]
                       right-[-1vw]
                       text-[24vw]
@@ -564,7 +564,7 @@ tracking-[-0.001em]
               height="16"
               viewBox="0 0 12 12"
               fill="none"
-              className="mt-[1px] shrink-0"
+              className="mt-[1px] shrink-0 text-white"
               initial={{ opacity: 0, rotate: -90, scale: 0 }}
               animate={{
                 opacity: 1,
@@ -607,6 +607,7 @@ tracking-[-0.001em]
           leading-[1.35]
           tracking-[0.08em]
           text-[#26313d]
+          text-white
         ">
                 <div>MOTION DESIGNER</div>
                 <div>BRANDING ENTHUSIAST</div>

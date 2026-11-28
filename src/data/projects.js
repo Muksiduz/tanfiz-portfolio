@@ -10,7 +10,7 @@ import BCHoroscopeCarousel5 from "../assets/1/BC_Horoscope Carousal_5.avif";
 import BCMeethaCarousal2 from "../assets/1/BC_Meetha Carousal 2 copy.avif";
 import BCMonday from "../assets/1/BC_Monday copy.avif";
 
-import BrutalistArchitecture from "../assets/1/Brutalist Architecture copy.avif";
+import BrutalistArchitecture from "../assets/1/b.jpg";
 import Delusive from "../assets/1/Delusive copy.avif";
 import DigitalEscape from "../assets/1/Digital Escape copy.avif";
 

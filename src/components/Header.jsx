@@ -50,131 +50,114 @@ export default function Header() {
     md:px-[3vw]
   ">
         {/* =================================================
-      LEFT SIDE — LOGO
-  ================================================= */}
-
-        <Link to="/" onClick={closeMenu} className="shrink-0">
-          <img
-            src="/logo.png"
-            alt="ST"
-            className="
-      h-[48px]
-      w-auto
-      rotate-[-8deg]
-      object-contain
-
-      md:h-[68px]
-    "
-          />
-        </Link>
-        {/* =================================================
-      CENTER — DESKTOP NAVIGATION
-  ================================================= */}
+            LEFT SIDE — DESKTOP NAVIGATION
+        ================================================= */}
 
         <nav
           className="
-      absolute
-      left-1/2
-      hidden
-      -translate-x-1/2
-      items-center
-      gap-6
-      md:flex
-    ">
-          {navigation.map((item, index) => (
-            <div key={item.label} className="flex items-center gap-6">
-              <Link
-                to={item.href}
-                className="
-        inline-flex
-        items-center
-        px-3
-        py-3
-      
-          font-display
-          text-[18px]
-          font-medium
-          uppercase
-          leading-[1.35]
-          tracking-[0.08em]
-       
-        text-neutral-900
-        transition-all
-        duration-300
-        hover:text-neutral-500
-      ">
-                {item.label}
-              </Link>
-
-              {index < navigation.length - 1 && (
-                <span
-                  className="
-          h-1.75
-          w-1.75
-          shrink-0
-          rounded-full
-          bg-[#de2832]
-        "
-                />
-              )}
-            </div>
+            hidden
+            items-center
+            gap-6
+            md:flex
+          ">
+          {navigation.map((item) => (
+            <Link
+              key={item.label}
+              to={item.href}
+              className="
+                font-inter
+                text-[18px]
+                font-medium
+                leading-none
+                text-[#7a0909]
+                transition-opacity
+                duration-300
+                hover:opacity-60
+              ">
+              {item.label}
+            </Link>
           ))}
         </nav>
 
         {/* =================================================
-      RIGHT SIDE — SOCIAL LINKS
-  ================================================= */}
+            CENTER — LOGO
+        ================================================= */}
 
-        <div className="hidden items-center gap-5 sm:flex">
-          {socialLinks.map((social) => (
-            <a
-              key={social.name}
-              href={social.href}
-              aria-label={social.name}
-              target="_blank"
-              rel="noreferrer"
-              className="
-          flex
-          px-3 py-3
-          items-center
-          justify-center
-          text-neutral-800
-          transition-opacity
-          duration-300
-          hover:opacity-40
-        ">
-              {getSocialIcon(social.name)}
-            </a>
-          ))}
-        </div>
+        <Link
+          to="/"
+          onClick={closeMenu}
+          className="
+            absolute
+            left-1/2
+            -translate-x-1/2
+            shrink-0
+          ">
+          <img
+            src="/mylogo.png"
+            alt="ST"
+            className="
+              h-[68px]
+              w-auto
+             
+              object-contain
+              md:h-[88px]
+            "
+          />
+        </Link>
 
         {/* =================================================
-      MOBILE MENU BUTTON
-  ================================================= */}
+            RIGHT SIDE — SOCIAL LINKS & MOBILE MENU BUTTON
+        ================================================= */}
 
-        <button
-          type="button"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-          className="
-      flex
-      h-10
-      w-10
-      items-center
-      justify-center
-      text-neutral-900
-      transition-opacity
-      duration-300
-      hover:opacity-50
-      md:hidden
-    ">
-          {menuOpen ? (
-            <X size={21} strokeWidth={1.5} />
-          ) : (
-            <Menu size={21} strokeWidth={1.5} />
-          )}
-        </button>
+        <div className="ml-auto flex items-center gap-5 md:ml-0">
+          <div className="hidden items-center gap-5 sm:flex">
+            {socialLinks.map((social) => (
+              <a
+                key={social.name}
+                href={social.href}
+                aria-label={social.name}
+                target="_blank"
+                rel="noreferrer"
+                className="
+                  flex
+                  items-center
+                  justify-center
+                  px-3
+                  py-3
+                  text-neutral-800
+                  transition-opacity
+                  duration-300
+                  hover:opacity-40
+                ">
+                {getSocialIcon(social.name)}
+              </a>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            className="
+              flex
+              h-10
+              w-10
+              items-center
+              justify-center
+              text-neutral-900
+              transition-opacity
+              duration-300
+              hover:opacity-50
+              md:hidden
+            ">
+            {menuOpen ? (
+              <X size={21} strokeWidth={1.5} />
+            ) : (
+              <Menu size={21} strokeWidth={1.5} />
+            )}
+          </button>
+        </div>
       </motion.header>
 
       {/* =====================================================

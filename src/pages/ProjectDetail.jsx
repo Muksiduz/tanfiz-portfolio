@@ -1,6 +1,6 @@
 // src/pages/ProjectDetail.jsx
 
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { motion } from "motion/react";
 import { useEffect } from "react";
@@ -10,10 +10,6 @@ import { projectDetails } from "../data/projectDetails";
 
 export default function ProjectDetail() {
   const { id } = useParams();
-  const [searchParams] = useSearchParams();
-
-  // Get the category that the user came from
-  const category = searchParams.get("category") || "Motion";
 
   // Always start the project page from the top
   useEffect(() => {
@@ -260,7 +256,7 @@ export default function ProjectDetail() {
             pt-8
           ">
           <Link
-            to={`/?category=${category}`}
+            to="/"
             className="
               font-mono
               text-[9px]

@@ -2,7 +2,7 @@
 
 export const navigation = [
   {
-    label: "Projects",
+    label: "Work",
     href: "/",
   },
   {
