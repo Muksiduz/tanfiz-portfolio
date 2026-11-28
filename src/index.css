@@ -88,7 +88,7 @@
 html,
 body {
   cursor:
-    url("/cursortan.png") 2 4,
+    url("/cursortan.png") 1 2,
     auto;
   font-family: "MyCustomFont", sans-serif;
   font-synthesis: none;
@@ -110,7 +110,7 @@ option,
 [role="button"],
 [role="link"] {
   cursor:
-    url("/cursortan2.png") 2 4,
+    url("/cursortan2.png") 1 2,
     pointer;
 }
 
@@ -179,20 +179,16 @@ body::after {
   opacity: 0.09;
 
   background-image:
-    repeating-linear-gradient(
-      0deg,
+    repeating-linear-gradient(0deg,
       rgba(90, 82, 65, 0.035) 0px,
       rgba(90, 82, 65, 0.035) 1px,
       transparent 1px,
-      transparent 5px
-    ),
-    repeating-linear-gradient(
-      90deg,
+      transparent 5px),
+    repeating-linear-gradient(90deg,
       rgba(90, 82, 65, 0.025) 0px,
       rgba(90, 82, 65, 0.025) 1px,
       transparent 1px,
-      transparent 7px
-    );
+      transparent 7px);
 
   background-size:
     100% 100%,
